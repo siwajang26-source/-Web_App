@@ -2,30 +2,53 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบจองห้องคอมพิวเตอร์ออนไลน์</title>
+  
+  <!-- นำเข้า Tailwind CSS v4 สำหรับการดีไซน์หน้าเว็บที่ทันสมัยและรองรับทุกหน้าจอ -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <!-- นำเข้า SweetAlert2 สำหรับกล่องป๊อปอัปแจ้งเตือน (Popup Alert) ที่สวยงาม -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <!-- นำเข้าฟอนต์ภาษาไทย 'Prompt' จาก Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2 family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style> body { font-family: 'Prompt', sans-serif; } </style>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
 </head>
 <body class="bg-gradient-to-br from-slate-50 to-indigo-50 min-h-screen flex items-center justify-center p-4">
+
+  <!-- กล่องคอนเทนเนอร์หลัก (Main Card UI) -->
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8 border border-slate-100 transition-all duration-300 hover:shadow-2xl">
+    
+    <!-- ส่วนหัวฟอร์ม (Form Header) -->
     <div class="text-center mb-8">
       <div class="bg-indigo-600 inline-block p-3 rounded-full text-white mb-3 shadow-md shadow-indigo-200">
+        <!-- SVG Icon รูปหน้าจอคอมพิวเตอร์ -->
         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
       </div>
       <h2 class="text-2xl font-semibold text-slate-800">ระบบจองห้องคอมพิวเตอร์</h2>
-      <p class="text-sm text-slate-500 mt-1">กรุณากรอกข้อมูลเพื่อทำรายการและบันทึกสถิติ</p>
+      <p class="text-sm text-slate-500 mt-1">กรุณากรอกข้อมูลเพื่อทำการจองผ่าน GitHub Pages</p>
     </div>
+    
+    <!-- ฟอร์มรับข้อมูล (Form Inputs) -->
     <form id="bookingForm" onsubmit="handleSubmit(event)" class="space-y-5">
+      
+      <!-- ข้อมูลผู้จอง -->
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">ชื่อ-นามสกุล ผู้จอง</label>
-        <input type="text" id="name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all placeholder:text-slate-400" placeholder="ตัวอย่าง: สมชาย ใจดี">
+        <input type="text" id="name" required 
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all placeholder:text-slate-400" 
+          placeholder="ตัวอย่าง: นาย สมปอง คองเตย">
       </div>
+      
+      <!-- ส่วนเลือกห้องปฏิบัติการ -->
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">เลือกห้องปฏิบัติการ</label>
         <select id="room" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all bg-white">
@@ -34,28 +57,43 @@
           <option value="ห้องปฏิบัติการคอมพิวเตอร์ 3">💻 ห้องปฏิบัติการคอมพิวเตอร์ 3</option>
         </select>
       </div>
+      
+      <!-- แถวข้อมูลวันที่และเวลา -->
       <div class="grid grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">วันที่จอง</label>
-          <input type="date" id="date" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all">
+          <input type="date" id="date" required 
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all">
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">เวลาที่ใช้งาน</label>
-          <input type="time" id="time" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all">
+          <input type="time" id="time" required 
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-800 transition-all">
         </div>
       </div>
-      <button type="submit" id="submitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl transition-all duration-200 shadow-lg shadow-indigo-100 flex items-center justify-center space-x-2 cursor-pointer focus:ring-4 focus:ring-indigo-200">
+      
+      <!-- ปุ่มยืนยันการทำรายการ -->
+      <button type="submit" id="submitBtn" 
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl transition-all duration-200 shadow-lg shadow-indigo-100 flex items-center justify-center space-x-2 cursor-pointer focus:ring-4 focus:ring-indigo-200">
         <span>ยืนยันการจองห้อง</span>
       </button>
+      
     </form>
   </div>
+
+  <!-- ส่วนควบคุมการทำงานด้วย JavaScript -->
   <script>
     function handleSubmit(e) {
-      e.preventDefault(); 
+      e.preventDefault(); // ป้องกันไม่ให้เบราว์เซอร์รีโหลดหน้าเว็บเมื่อกดส่งฟอร์ม
+      
       const submitBtn = document.getElementById("submitBtn");
+      
+      // 1. เปลี่ยนสถานะปุ่มกดเป็น "กำลังโหลด" เพื่อป้องกันผู้ใช้งานกดเบิ้ลซ้ำ
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<span>กำลังบันทึกข้อมูลและ Log...</span>`;
       submitBtn.classList.add("opacity-70", "cursor-not-allowed");
+
+      // 2. รวบรวมข้อมูลจากอินพุตฟอร์ม และเก็บค่าจำเพาะของเบราว์เซอร์ผ่าน navigator.userAgent
       const bookingData = {
         name: document.getElementById("name").value,
         room: document.getElementById("room").value,
@@ -63,22 +101,47 @@
         time: document.getElementById("time").value,
         userAgent: navigator.userAgent 
       };
-      google.script.run
-        .withSuccessHandler(function(response) {
-          resetButton();
-          if (response === "SUCCESS") {
-            Swal.fire({ icon: 'success', title: 'บันทึกสำเร็จ!', text: 'ระบบได้เก็บข้อมูลการจองและประวัติการใช้งานลงใน Sheet แล้ว', confirmButtonColor: '#4f46e5' });
-            document.getElementById("bookingForm").reset();
-          } else {
-            Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาด', text: 'เซิร์ฟเวอร์แจ้งเตือน: ' + response, confirmButtonColor: '#4f46e5' });
-          }
-        })
-        .withFailureHandler(function(error) {
-          resetButton();
-          Swal.fire({ icon: 'error', title: 'การเชื่อมต่อล้มเหลว', text: error.message, confirmButtonColor: '#4f46e5' });
-        })
-        .recordBooking(bookingData);
+
+      // ⚠️ คำแนะนำ: นำ URL ของ Web App ที่ได้จาก Google Apps Script (doPost ตัวใหม่) มาใส่แทนข้อความด้านล่างนี้ครับ
+      const webAppUrl = "https://script.google.com/macros/s/AKfycbyujc15wsaEiYERnrP_5ELeAmse57u4ckrGgwYb0oqGN3nkaeIhOBMfT7UopOlJoe9y/exec"; 
+
+      // 3. เริ่มส่งข้อมูลไปยังจุดหมายปลายทางข้ามโดเมนด้วยวิธี HTTP POST (Fetch API)
+      fetch(webAppUrl, {
+        method: "POST",
+        mode: "no-cors", // ใช้โหมดสากลไร้ CORS เพื่อทะลุทะลวงการบล็อกระหว่างโดเมนที่ต่างกัน
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bookingData)
+      })
+      .then(() => {
+        // คืนค่าปุ่มให้กดใหม่ได้เมื่อส่งข้อมูลเรียบร้อย
+        resetButton();
+        
+        // แสดงกล่องแจ้งเตือนความสำเร็จสีเขียว
+        Swal.fire({ 
+          icon: 'success', 
+          title: 'บันทึกสำเร็จ!', 
+          text: 'ระบบได้ส่งข้อมูลการจองไปยัง Google Sheet เรียบร้อยแล้ว', 
+          confirmButtonColor: '#4f46e5' 
+        });
+        
+        // ล้างข้อมูลในฟอร์มให้สะอาดพร้อมรับคิวถัดไป
+        document.getElementById("bookingForm").reset(); 
+      })
+      .catch(error => {
+        resetButton();
+        // กรณีเกิดข้อผิดพลาดด้านเครือข่ายอินเทอร์เน็ต
+        Swal.fire({ 
+          icon: 'error', 
+          title: 'เกิดข้อผิดพลาด', 
+          text: 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้: ' + error.message, 
+          confirmButtonColor: '#4f46e5' 
+        });
+      });
     }
+
+    // ฟังก์ชันสำหรับคืนสภาพปุ่มกดสู่สถานะปกติ
     function resetButton() {
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = false;
